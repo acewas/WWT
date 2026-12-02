@@ -113,5 +113,5 @@ EMAIL_HOST_PASSWORD = os.environ.get("EMAIL_HOST_PASSWORD", "")
 DEFAULT_FROM_EMAIL = os.environ.get("DEFAULT_FROM_EMAIL", "newsletter@example.com")
 CONTACT_TO_EMAIL = os.environ.get("CONTACT_TO_EMAIL", DEFAULT_FROM_EMAIL)
 
-SITE_NAME = os.environ.get("SITE_NAME", "Waswide Technologies")
+SITE_NAME = os.environ.get("SITE_NAME", "Pandora Deployed")
 SITE_URL = os.environ.get("SITE_URL", "http://127.0.0.1:8000")

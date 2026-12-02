@@ -1,22 +1,22 @@
 {% extends "base.html" %}
-{% block title %}About WWT | Waswide Technologies{% endblock %}
+{% block title %}About Pandora | Pandora Digital Services{% endblock %}
 {% block content %}
 <section class="page-header py-5">
     <div class="container">
-        <p class="eyebrow">About WWT</p>
-        <h1>Elevating Africa Through Technology, Sustainable Energy and Strategic Design.</h1>
-        <p class="lead">Waswide Technologies builds resilient systems for governments, businesses, universities, and communities.</p>
+        <p class="eyebrow">About Pandora</p>
+        <h1>Connecting the World Through Digital Services, Cloud Innovation and Strategic Technology.</h1>
+        <p class="lead">Pandora Digital Services builds scalable systems for enterprises, startups, governments, and communities worldwide.</p>
     </div>
 </section>
 <section class="py-5">
     <div class="container">
         <div class="row g-4">
-            <div class="col-lg-6"><h2>Mission</h2><p>To empower Africa through innovative software engineering, sustainable energy solutions, strategic design, and thought leadership that drive economic transformation and technological independence.</p></div>
-            <div class="col-lg-6"><h2>Vision</h2><p>To become Africa's leading technology, green energy, and strategic design company, shaping resilient systems for governments, businesses, and communities.</p></div>
+            <div class="col-lg-6"><h2>Mission</h2><p>To empower businesses and communities with world-class digital services, cloud infrastructure, and intelligent software that drive growth, efficiency, and digital independence.</p></div>
+            <div class="col-lg-6"><h2>Vision</h2><p>To become a globally recognized leader in digital services and cloud solutions, shaping the future of work and connectivity for enterprises and governments worldwide.</p></div>
         </div>
     </div>
 </section>
-<section class="py-5 bg-soft"><div class="container"><div class="section-heading"><p class="eyebrow">Core Values</p><h2>Innovation, sustainability, institutional excellence, and technology for Africa.</h2></div><div class="row g-4"><div class="col-md-3"><article class="feature-card h-100"><h3>Engineering Rigor</h3><p>Reliable systems, disciplined automation, and security-conscious delivery.</p></article></div><div class="col-md-3"><article class="feature-card h-100"><h3>Sustainability</h3><p>Energy solutions that support resilient communities and responsible growth.</p></article></div><div class="col-md-3"><article class="feature-card h-100"><h3>Strategic Design</h3><p>Human-centered methods for organizations, policy, and public systems.</p></article></div><div class="col-md-3"><article class="feature-card h-100"><h3>Continental Impact</h3><p>Work that advances African technological independence and economic transformation.</p></article></div></div></div></section>
+<section class="py-5 bg-soft"><div class="container"><div class="section-heading"><p class="eyebrow">Core Values</p><h2>Innovation, reliability, global reach, and digital excellence.</h2></div><div class="row g-4"><div class="col-md-3"><article class="feature-card h-100"><h3>Engineering Excellence</h3><p>Scalable, secure, and reliable digital systems built for performance.</p></article></div><div class="col-md-3"><article class="feature-card h-100"><h3>Client Focus</h3><p>Solutions tailored to each client's unique goals and technology landscape.</p></article></div><div class="col-md-3"><article class="feature-card h-100"><h3>Digital Agility</h3><p>Cloud-native approaches that adapt to evolving business demands.</p></article></div><div class="col-md-3"><article class="feature-card h-100"><h3>Global Impact</h3><p>Connecting organizations worldwide with services that matter.</p></article></div></div></div></section>
 <section class="py-5"><div class="container"><div class="section-heading"><p class="eyebrow">Leadership</p><h2>Team members</h2></div><div class="row g-4">{% for member in team_members %}<div class="col-md-4"><article class="feature-card h-100">{% if member.photo %}<img class="avatar" src="{{ member.photo.url }}" alt="{{ member.name }}">{% endif %}<h3>{{ member.name }}</h3><p class="post-meta">{{ member.role }}</p><p>{{ member.bio }}</p>{% if member.linkedin %}<a class="text-link" href="{{ member.linkedin }}">LinkedIn</a>{% endif %}</article></div>{% empty %}<p>Add team members in Django admin.</p>{% endfor %}</div></div></section>
-<section class="py-5 bg-soft"><div class="container"><div class="section-heading"><p class="eyebrow">Partners</p><h2>Organizations collaborating with WWT.</h2></div><div class="row g-4">{% for partner in partners %}<div class="col-md-4"><article class="feature-card h-100"><h3>{{ partner.name }}</h3><p>{{ partner.description }}</p>{% if partner.website %}<a class="text-link" href="{{ partner.website }}">Visit partner</a>{% endif %}</article></div>{% empty %}<p>Add partners in Django admin.</p>{% endfor %}</div></div></section>
+<section class="py-5 bg-soft"><div class="container"><div class="section-heading"><p class="eyebrow">Partners</p><h2>Organizations collaborating with Pandora.</h2></div><div class="row g-4">{% for partner in partners %}<div class="col-md-4"><article class="feature-card h-100"><h3>{{ partner.name }}</h3><p>{{ partner.description }}</p>{% if partner.website %}<a class="text-link" href="{{ partner.website }}">Visit partner</a>{% endif %}</article></div>{% empty %}<p>Add partners in Django admin.</p>{% endfor %}</div></div></section>
 {% endblock %}
