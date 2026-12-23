@@ -1,17 +1,20 @@
-<nav class="navbar navbar-expand-lg navbar-dark">
+<nav class="navbar navbar-expand-lg navbar-dark site-navbar">
 
     <div class="container">
 
-        <a class="navbar-brand" href="/">
-
-            Pandora
-
+        <a class="navbar-brand brand-lockup" href="/" aria-label="Pandora Deployed Inc home">
+            <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+                <path d="M32 4 58 18 32 32 6 18 32 4Z" fill="none" stroke="currentColor" stroke-width="4" />
+                <path d="M6 18v28l14 9V27L6 18Z" fill="currentColor" />
+                <path d="M58 18v28L32 60V32l26-14Z" fill="none" stroke="currentColor" stroke-width="4" />
+                <path d="m36 34 17-9v18L36 52V34Z" fill="var(--gold)" />
+            </svg>
+            <span class="brand-name">PANDORA <strong>DEPLOYED</strong><small>DIGITAL SERVICES</small></span>
         </a>
 
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar">
-
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar"
+            aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
-
         </button>
 
         <div class="collapse navbar-collapse" id="navbar">
@@ -35,10 +38,16 @@
                 </li>
 
                 <li class="nav-item">
+                    <a class="nav-link" href="/about/">About</a>
+                </li>
+
+                <li class="nav-item">
                     <a class="nav-link" href="/contact/">Contact</a>
                 </li>
 
             </ul>
+
+            <a class="nav-contact" href="tel:0726785925"><i class="bi bi-telephone"></i> 0726 789 525</a>
 
         </div>
 

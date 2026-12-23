@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}Services | Pandora Digital Services{% endblock %}
+{% block title %}Services | Pandora Deployed Inc{% endblock %}
 {% block content %}
 <section class="page-header py-5"><div class="container"><p class="eyebrow">Services</p><h1>Digital services, cloud solutions, and software capabilities for the modern world.</h1></div></section>
 <section class="py-5"><div class="container"><div class="row g-4">{% for service in services %}<div class="col-md-6 col-lg-4"><article class="feature-card h-100"><i class="bi {{ service.icon|default:'bi-check2-circle' }}"></i><p class="category-pill">{{ service.get_area_display }}</p><h2>{{ service.title }}</h2><p>{{ service.summary }}</p>{% if service.slug %}<a class="text-link" href="{{ service.get_absolute_url }}">Explore service</a>{% endif %}</article></div>{% endfor %}</div></div></section>
