@@ -9,3 +9,5 @@ staticfiles/
 server.log
 server.err
 .env
+public_html/config.local.php
+infinityfree-public-content.json
