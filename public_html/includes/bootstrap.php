@@ -4,7 +4,7 @@ declare(strict_types=1);
 $configFile = dirname(__DIR__) . '/config.local.php';
 if (!is_file($configFile)) {
     http_response_code(503);
-    exit('The site is not configured yet. Add the deployment secrets and redeploy.');
+    exit('The site is not configured yet. Create public_html/config.local.php with your hosting configuration.');
 }
 
 function asset_url(?string $path): string
