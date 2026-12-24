@@ -160,14 +160,23 @@ jobs:
             cd \"$FTP_SERVER_DIR\";
             cls -1;
             bye
-          ")
-          if printf '%s\n' "$remote_listing" | grep -Fxq 'index2.html.disabled'; then
-            if printf '%s\n' "$remote_listing" | grep -Fxq 'index2.html'; then
+          " 2>&1)
+          listing=$(printf '%s\n' "$remote_listing" | tr -d '\r')
+          printf 'Remote entries in %s:\n%s\n' "$FTP_SERVER_DIR" "$listing"
+          has_file() {
+            printf '%s\n' "$listing" | grep -Fxq "$1"
+          }
+          if ! has_file 'index.php'; then
+            echo "index.php was not found in the FTP target after upload." >&2
+            exit 1
+          fi
+          if has_file 'index2.html.disabled'; then
+            if has_file 'index2.html'; then
               echo "Both placeholder and backup exist; refusing to overwrite the backup." >&2
               exit 1
             fi
-          elif printf '%s\n' "$remote_listing" | grep -Fxq 'index2.html'; then
-            lftp --env-password -u "$FTP_USERNAME" "ftp://$FTP_HOST:$FTP_PORT" -e "
+          elif has_file 'index2.html'; then
+            remote_listing=$(lftp --env-password -u "$FTP_USERNAME" "ftp://$FTP_HOST:$FTP_PORT" -e "
               set ftp:ssl-force true;
               set ftp:ssl-protect-data true;
               set ssl:verify-certificate true;
@@ -175,6 +184,13 @@ jobs:
               set net:max-retries 5;
               cd \"$FTP_SERVER_DIR\";
               mv index2.html index2.html.disabled || exit 1;
+              cls -1;
               bye
-            "
+            " 2>&1)
+            listing=$(printf '%s\n' "$remote_listing" | tr -d '\r')
+            printf 'Entries after preserving the placeholder:\n%s\n' "$listing"
+            if has_file 'index2.html' || ! has_file 'index2.html.disabled'; then
+              echo "The default placeholder was not renamed as expected." >&2
+              exit 1
+            fi
           fi
