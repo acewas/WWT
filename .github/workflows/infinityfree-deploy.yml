@@ -138,6 +138,6 @@ jobs:
             set net:timeout 60;
             set net:max-retries 5;
             set net:reconnect-interval-base 5;
-            mirror --reverse --verbose --continue --parallel=1 ./public_html/ \"$FTP_SERVER_DIR\" || exit 1;
+            mirror --reverse --verbose --continue --no-perms --parallel=1 ./public_html/ \"$FTP_SERVER_DIR\" || exit 1;
             bye
           "
