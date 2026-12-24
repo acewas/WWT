@@ -118,14 +118,26 @@ jobs:
           SITE_URL: ${{ vars.SITE_URL }}
         run: python scripts/write_php_config.py public_html/config.local.php
 
-      - name: Upload site to InfinityFree
-        uses: SamKirkland/FTP-Deploy-Action@110f9186c050f71550953127052e77650219c287 # 4.4.0
-        with:
-          server: ${{ secrets.INFINITYFREE_FTP_HOST }}
-          username: ${{ secrets.INFINITYFREE_FTP_USERNAME }}
-          password: ${{ secrets.INFINITYFREE_FTP_PASSWORD }}
-          protocol: ${{ vars.INFINITYFREE_FTP_PROTOCOL || 'ftps' }}
-          port: ${{ vars.INFINITYFREE_FTP_PORT || '21' }}
-          server-dir: ${{ vars.INFINITYFREE_FTP_SERVER_DIR || '/htdocs/' }}
-          local-dir: ./public_html/
-          security: strict
+      - name: Install lftp
+        run: sudo apt-get update && sudo apt-get install -y lftp
+
+      - name: Upload site to InfinityFree over FTPS
+        env:
+          FTP_HOST: ${{ secrets.INFINITYFREE_FTP_HOST }}
+          FTP_PORT: ${{ vars.INFINITYFREE_FTP_PORT || '21' }}
+          FTP_USERNAME: ${{ secrets.INFINITYFREE_FTP_USERNAME }}
+          LFTP_PASSWORD: ${{ secrets.INFINITYFREE_FTP_PASSWORD }}
+          FTP_SERVER_DIR: ${{ vars.INFINITYFREE_FTP_SERVER_DIR || '/htdocs/' }}
+        run: |
+          set -euo pipefail
+          lftp --env-password -u "$FTP_USERNAME" "ftp://$FTP_HOST:$FTP_PORT" -e "
+            set ftp:ssl-force true;
+            set ftp:ssl-protect-data true;
+            set ssl:verify-certificate true;
+            set ftp:passive-mode true;
+            set net:timeout 60;
+            set net:max-retries 5;
+            set net:reconnect-interval-base 5;
+            mirror --reverse --verbose --continue --parallel=1 ./public_html/ \"$FTP_SERVER_DIR\" || exit 1;
+            bye
+          "
