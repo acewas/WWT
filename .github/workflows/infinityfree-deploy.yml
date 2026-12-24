@@ -141,3 +141,40 @@ jobs:
             mirror --reverse --verbose --continue --no-perms --parallel=1 ./public_html/ \"$FTP_SERVER_DIR\" || exit 1;
             bye
           "
+
+      - name: Preserve and disable InfinityFree placeholder
+        env:
+          FTP_HOST: ${{ secrets.INFINITYFREE_FTP_HOST }}
+          FTP_PORT: ${{ vars.INFINITYFREE_FTP_PORT || '21' }}
+          FTP_USERNAME: ${{ secrets.INFINITYFREE_FTP_USERNAME }}
+          LFTP_PASSWORD: ${{ secrets.INFINITYFREE_FTP_PASSWORD }}
+          FTP_SERVER_DIR: ${{ vars.INFINITYFREE_FTP_SERVER_DIR || '/htdocs/' }}
+        run: |
+          set -euo pipefail
+          remote_listing=$(lftp --env-password -u "$FTP_USERNAME" "ftp://$FTP_HOST:$FTP_PORT" -e "
+            set ftp:ssl-force true;
+            set ftp:ssl-protect-data true;
+            set ssl:verify-certificate true;
+            set net:timeout 60;
+            set net:max-retries 5;
+            cd \"$FTP_SERVER_DIR\";
+            cls -1;
+            bye
+          ")
+          if printf '%s\n' "$remote_listing" | grep -Fxq 'index2.html.disabled'; then
+            if printf '%s\n' "$remote_listing" | grep -Fxq 'index2.html'; then
+              echo "Both placeholder and backup exist; refusing to overwrite the backup." >&2
+              exit 1
+            fi
+          elif printf '%s\n' "$remote_listing" | grep -Fxq 'index2.html'; then
+            lftp --env-password -u "$FTP_USERNAME" "ftp://$FTP_HOST:$FTP_PORT" -e "
+              set ftp:ssl-force true;
+              set ftp:ssl-protect-data true;
+              set ssl:verify-certificate true;
+              set net:timeout 60;
+              set net:max-retries 5;
+              cd \"$FTP_SERVER_DIR\";
+              mv index2.html index2.html.disabled || exit 1;
+              bye
+            "
+          fi
